@@ -1,0 +1,16 @@
+{
+  "name": "clearsay",
+  "version": "1.0.0",
+  "description": "For people whose speech is hard to understand. Teach it your own phrases, say them your way, and your phone says them clearly.",
+  "license": "MIT",
+  "author": "Thinuda Weththasingha",
+  "homepage": "https://thinuda-git.github.io/clearsay/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Thinuda-GIT/clearsay.git"
+  },
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}

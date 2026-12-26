@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; connect-src 'none'; form-action 'none'">
+  <title>clearsay: say it your way, and it speaks clearly</title>
+  <meta name="description" content="For people whose speech is hard to understand. Teach it your own phrases in any language. Then say them your way, and your phone says them clearly.">
+  <meta name="theme-color" content="#0a4a52">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="name" href="#">clearsay</a>
+    <nav aria-label="Pages"><a href="#phrases">Phrases</a><a href="#settings">Settings</a></nav>
+  </header>
+
+  <!-- First visit -->
+  <main id="v-start" class="view" hidden>
+    <h1 tabindex="-1">Say it your way. It speaks clearly.</h1>
+    <p class="lead">Teach it your own phrases, in any language. Then other people hear them in a clear voice.</p>
+    <a class="press" href="#teach">Teach it a phrase</a>
+    <ol class="steps">
+      <li>Write or pick a phrase, such as “Can I have some water?”</li>
+      <li>Say it your way, three times. Any sound works, as long as you can make it again.</li>
+      <li>From then on, say it and your device speaks it.</li>
+    </ol>
+    <p class="small">Made for people whose speech is hard to understand, for example after a stroke or with Parkinson’s or cerebral palsy. Nothing leaves this device. It is not a medical device, so do not depend on it in an emergency.</p>
+  </main>
+
+  <!-- Talking -->
+  <main id="v-talk" class="view" hidden>
+    <h1 class="unseen" tabindex="-1">Talk</h1>
+    <div id="bubble" data-state="ready">
+      <button type="button" id="talk"><span id="word">Talk</span><span id="hint">Tap, then say it your way</span><span id="bars" aria-hidden="true"></span></button>
+      <div id="choices" hidden><p id="which"></p><ul></ul></div>
+    </div>
+    <div class="after" id="after" data-off><button type="button" class="big" id="again">Say it again</button><button type="button" class="big" id="wrong">Wrong phrase</button></div>
+    <section aria-labelledby="h-tiles"><h2 id="h-tiles">Or tap a phrase</h2><ul id="tiles"></ul></section>
+  </main>
+
+  <!-- All phrases -->
+  <main id="v-phrases" class="view" hidden>
+    <h1 tabindex="-1">Your phrases</h1>
+    <a class="press" href="#teach">Add a phrase</a>
+    <ul id="list"></ul>
+  </main>
+
+  <!-- Teaching one phrase -->
+  <main id="v-teach" class="view" hidden>
+    <h1 tabindex="-1" id="teachtitle">Add a phrase</h1>
+    <form id="teach">
+      <section>
+        <label for="text"><b>1. What should it say?</b></label>
+        <input id="text" maxlength="300" autocomplete="off" placeholder="Can I have some water?">
+        <div id="ideas"><p class="small">Or pick one:</p><ul></ul></div>
+      </section>
+      <section>
+        <h2>2. How it will sound</h2>
+        <p id="voicenote"></p>
+        <div class="row"><button type="button" class="plain" id="hearit">Play it</button><button type="button" class="plain" id="clear">Record a clear voice instead</button><button type="button" class="plain" id="unclear" hidden>Use the voice of the device</button></div>
+      </section>
+      <section>
+        <h2>3. Say it your way, three times</h2>
+        <p id="takenote" role="status"></p>
+        <div id="rec"><button type="button" id="record"><span id="recword">Record</span><span class="bars" aria-hidden="true"></span></button><ol id="takes"></ol></div>
+        <p id="warn" class="note" hidden></p>
+      </section>
+      <p class="bad" id="teachbad" role="alert" hidden></p>
+      <div class="row end"><button class="press">Save</button><a class="plain" href="#phrases">Cancel</a><button type="button" class="plain danger" id="remove" hidden>Delete this phrase</button></div>
+    </form>
+  </main>
+
+  <!-- Settings -->
+  <main id="v-settings" class="view" hidden>
+    <h1 tabindex="-1">Settings</h1>
+    <div class="set">
+      <label for="uri">Voice</label><div><select id="uri"></select><button type="button" class="plain" id="tryvoice">Play a test</button></div>
+      <label for="rate">Speed of the voice</label><input type="range" id="rate" min="0.6" max="1.4" step="0.1">
+      <label for="pause">It waits for a pause of</label><select id="pause"><option value="0.7">Less than a second</option><option value="1.2">A second</option><option value="2">Two seconds</option><option value="3">Three seconds</option></select>
+      <label for="sure">When it is not sure</label><select id="sure"><option value="quick">Ask less, with more mistakes</option><option value="normal">Ask when needed</option><option value="careful">Ask often</option><option value="always">Always ask before it speaks</option></select>
+      <b>Hands free</b><label class="check"><input type="checkbox" id="keep"><span>After it speaks, listen again without a tap</span></label>
+    </div>
+    <h2>Backup</h2>
+    <p>Your phrases are only on this device. If you clear the browser, they are gone. Keep a copy.</p>
+    <div class="row"><button type="button" class="big" id="backup">Save a copy</button><label class="big open"><input type="file" id="restore" accept=".json,application/json"><span>Open a copy</span></label><button type="button" class="plain danger" id="wipe">Delete everything</button></div>
+    <p class="note" id="setnote" role="status" hidden></p>
+    <p class="small">clearsay is not a medical device. Do not depend on it in an emergency. <a href="https://github.com/Thinuda-GIT/clearsay">How it works and what it cannot do</a></p>
+  </main>
+  <p class="unseen" id="live" role="status"></p>
+  <noscript><p>This page needs JavaScript to listen and speak.</p></noscript>
+  <script src="core.js"></script>
+  <script src="store.js"></script>
+  <script src="speech.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
